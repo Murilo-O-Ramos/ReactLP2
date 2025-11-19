@@ -1,27 +1,25 @@
-const express = require('express');
-const rota = express.Router();
-const ConsultaController = require('../controller/ConsultaController.js');
+const express = require('express')
+const rota = express.Router()
+const ConsultaController = require('../controller/ConsultaController')
 const ConsultaValida = require('../middlewares/ConsultaValida')
 
-
 //toda vez que chegar uma req do tipo post em /consulta
-//vou chegar o controller para receber o post
-rota.post('/' , ConsultaValida, ConsultaController.criar);
+//vou chamar o controller para receber o post
+rota.post('/', ConsultaValida, ConsultaController.criar)
 
-rota.put('/:id', ConsultaValida, ConsultaController.atualizar);
+rota.put('/:id', ConsultaValida, ConsultaController.atualizar)
 
-rota.get('/listar', ConsultaController.listar);
+rota.put('/concluida/:id/:termino', ConsultaController.concluida)
 
-rota.get('/buscar/:id', ConsultaController.buscar);
+rota.get('/listar', ConsultaController.listar)
 
-rota.delete('/deletar/:id', ConsultaController.deletar);
+rota.get('/buscar/:id', ConsultaController.buscar)
 
-rota.put('/concluir/:id/:termino', ConsultaController.concluida);
+rota.delete('/deletar/:id', ConsultaController.deletar)
 
-rota.get('/atrasadas', ConsultaController.atrasadas);
+rota.get('/atrasadas',ConsultaController.atrasadas)
 
-rota.get('/hoje', ConsultaController.consultasDoDia);
+rota.get('/hoje', ConsultaController.consultaHoje)
 
-rota.get('/semana', ConsultaController.consultasDaSemana);
-
-module.exports = rota;
+rota.get('/semana', ConsultaController.consultaSemana)
+module.exports = rota

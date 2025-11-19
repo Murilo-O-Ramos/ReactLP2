@@ -1,16 +1,16 @@
-const express = require('express');
+const express = require('express')
+const api = express()
+const cors = require('cors')
+const ConsultaRoutes = require('./routes/ConsultaRoutes')
+api.use(cors())
+//api saber que estamos recebendo info e devolvendo info em json
+api.use(express.json())
 
-const api = express();
-const ConsultaRoutes = require('./routes/ConsultaRoutes');
-//API saber que estamos recebendo info e devolvedo info em json
-api.use(express.json());
-api.use('/consulta',ConsultaRoutes);
+//importar a rota consulta
+api.use('/consulta', ConsultaRoutes)
 
-api.get('\teste', (req, resp)=>{
-    resp.send('EPA');               
-})
 
-api.listen(3000, ()=>{
-    console.log("API online na rota: http://localhost:3000")
+api.listen(5000, ()=>{
+    console.log('API online')
 })
 

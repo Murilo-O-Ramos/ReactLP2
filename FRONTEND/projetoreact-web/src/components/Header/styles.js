@@ -4,9 +4,9 @@ export const Container = styled.div`
     width: 100%;
     height: 70px;
     background-color: #C0C0C0;
-    /*Barra inferior do cabeçalho*/
+    /*barra inferior do cabeçalho*/
     border-bottom: 3px solid #22B14C;
-    /*Componentes em forma de caixa*/
+    /*componentes em forma de caixa*/
     display: flex;
 `
 export const Esq = styled.div`
@@ -15,43 +15,49 @@ export const Esq = styled.div`
     display: flex;
     padding-left: 5px;
     img{
-        width: 200px;
+        width:200px;
         height: 80px;
     }
 
 `
 export const Dir = styled.div`
     width: 50%;
-    height: 70px;
-
+    height: 70px;   
+    
     /*centralizar por caixa*/
     display: flex;
     align-items: center;
     /*começar do final da caixa - canto direito*/
     justify-content: flex-end;
 
+    button{
+        background:none;
+        border: none;
+        cursor: pointer;
+    }
+
     a{
-        /*Colocar icone com a cor branca*/
+        /*colocar icone com a cor branca*/
         color: #FFF;
         /*deixar em negrito*/
         font-weight: bold;
-        /*remover underline*/
+        /*remocer underline*/
         text-decoration: none;
         /*margin*/
         margin: 0 10px;
 
-        /*Fica verde quando o mouse passa*/
+        /*quando passar o mouse no escrito ele fica verde*/
         &:hover{
-            color: #22B14C
+            color: #22B14C;
         }
     }
 
-    #notificacao{
+    #notificacao{   
         img{
             width: 25px;
             height: 25px;
+        
         }
-
         span{
             background-color: #FFF;
             color: #22B14C;
@@ -60,21 +66,17 @@ export const Dir = styled.div`
             position: relative;
             top: -20px;
             right: 10px;
-
-            /*Fique mais opaco com o passar do mouse*/
-            
+        
         }
-
+        /*quando passsar o mouse quero que o sino fique opaco*/
         &:hover{
             opacity: 0.5;
         }
-        
     }
-
     .divisor::after{
         content: "|";
         /*margin em cima 0 dos lados 10*/
-        margin: 0 10;
+        magins: 0 10;
         color: #FFF;
     }
 

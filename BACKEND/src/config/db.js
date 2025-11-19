@@ -1,7 +1,12 @@
-const mongoose = require('mongoose');
+//importar o mongoose
+const mongoose = require('mongoose')
 
-const url = 'mongodb://localhost:27017/mentality';
+//definir a url para conexão com o mongo
+const url = 'mongodb://localhost:27017/projeto2'
 
-mongoose.connect(url, {useNewUrlParser: true});
+//conexão com o mongo
 
-module.exports = mongoose;
+mongoose.connect(url, {useNewUrlParser: true})
+
+//exportar
+module.exports = mongoose
